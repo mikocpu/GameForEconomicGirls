@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Гүл Жинау 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --rose:#e8829a;--deep:#c2185b;--petal:#f48fb1;
+  --dark:#6a2040;--mid:#9a4060;--light:#c48a9a;
+  --font:'Lora','Georgia',serif;
+  --serif:'Playfair Display','Georgia',serif;
+}
+html,body{width:100%;min-height:100dvh;font-family:var(--font);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+body{background:linear-gradient(160deg,#fde8f0,#f9d0e0,#f2b8cc);transition:background 1.5s;}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 15% 10%,rgba(255,182,210,.55),transparent 60%),radial-gradient(ellipse 55% 75% at 85% 90%,rgba(252,140,170,.45),transparent 60%);animation:mesh 9s ease-in-out infinite alternate;}
+@keyframes mesh{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(12deg) brightness(1.07)}}
+
+.fp{position:fixed;z-index:1;pointer-events:none;opacity:0;animation:fpfall linear infinite;}
+@keyframes fpfall{0%{transform:translateY(-50px) rotate(0);opacity:.65}100%{transform:translateY(112dvh) rotate(380deg);opacity:0}}
+
+.fname{position:fixed;z-index:2;pointer-events:none;font-family:var(--serif);font-style:italic;color:rgba(194,24,91,.18);white-space:nowrap;animation:nameFloat linear infinite;}
+@keyframes nameFloat{0%{transform:translateX(-120px) translateY(0) rotate(-15deg);opacity:0;}10%{opacity:1;}90%{opacity:.8;}100%{transform:translateX(calc(100vw + 120px)) translateY(-40px) rotate(-8deg);opacity:0;}}
+
+.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;opacity:0;pointer-events:none;transition:opacity .45s;}
+.screen.on{opacity:1;pointer-events:all;}
+
+/* CARD */
+.card{background:rgba(255,255,255,.93);border-radius:28px;padding:clamp(20px,5vw,36px) clamp(18px,5vw,32px);width:100%;max-width:380px;text-align:center;border:1.5px solid rgba(255,182,210,.5);box-shadow:0 20px 60px rgba(233,100,140,.22);position:relative;overflow:hidden;}
+.card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);animation:sweep 5s ease-in-out infinite;}
+@keyframes sweep{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+
+.big-emoji{font-size:clamp(2.6rem,9vw,3.4rem);display:block;margin-bottom:8px;animation:bob 2s ease-in-out infinite alternate;}
+@keyframes bob{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-9px) rotate(5deg)}}
+.title{font-family:var(--serif);font-size:clamp(1.3rem,5.5vw,1.7rem);font-weight:700;color:var(--deep);margin-bottom:6px;}
+.sub{font-style:italic;color:var(--light);font-size:clamp(.8rem,3vw,.9rem);line-height:1.6;margin-bottom:14px;}
+
+/* MODE SELECT */
+.mode-row{display:flex;gap:10px;margin-bottom:16px;}
+.mode-btn{
+  flex:1;padding:14px 8px;border-radius:20px;border:2px solid rgba(244,143,177,.4);
+  background:rgba(255,240,248,.6);cursor:pointer;transition:all .2s;
+  font-family:var(--font);
+}
+.mode-btn:active{transform:scale(.97);}
+.mode-btn.selected{border-color:var(--rose);background:linear-gradient(135deg,rgba(255,182,210,.35),rgba(252,228,236,.5));box-shadow:0 4px 16px rgba(233,100,140,.2);}
+.mode-icon{font-size:clamp(1.8rem,6vw,2.2rem);display:block;margin-bottom:6px;}
+.mode-name{font-family:var(--serif);font-size:clamp(.85rem,3vw,.95rem);font-weight:700;color:var(--deep);margin-bottom:3px;}
+.mode-desc{font-size:clamp(.7rem,2.5vw,.78rem);color:var(--light);font-style:italic;line-height:1.4;}
+
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:14px;}
+.leg{background:rgba(255,182,210,.15);border:1px solid rgba(244,143,177,.3);border-radius:50px;padding:4px 10px;font-size:clamp(.7rem,2.5vw,.78rem);color:var(--mid);}
+
+.rec-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(244,143,177,.18),rgba(252,228,236,.35));border:1px solid rgba(244,143,177,.38);color:var(--mid);border-radius:50px;padding:6px 16px;font-size:clamp(.78rem,3vw,.86rem);margin-bottom:14px;}
+.rec-num{font-weight:700;color:var(--deep);}
+
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#f48fb1,#e8629a);color:#fff;border:none;border-radius:50px;font-family:var(--font);font-size:clamp(.93rem,3.5vw,1.02rem);font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgba(232,98,154,.4);transition:transform .15s;}
+.btn:active{transform:scale(.97);}
+.btn2{width:100%;padding:11px;margin-top:8px;background:transparent;border:1.5px solid rgba(244,143,177,.45);color:var(--dark);border-radius:50px;font-family:var(--font);font-size:clamp(.86rem,3.2vw,.95rem);cursor:pointer;transition:background .2s;}
+.btn2:active{background:rgba(244,143,177,.12);}
+
+/* HUD */
+#sGame{justify-content:flex-start;padding-top:clamp(9px,2.5vw,15px);}
+.hud{width:100%;max-width:400px;display:grid;gap:6px;margin-bottom:7px;z-index:15;}
+.hud.timer-mode{grid-template-columns:1fr 1fr 1fr;}
+.hud.hearts-mode{grid-template-columns:1fr 1fr 1fr;}
+.hud-box{background:rgba(255,255,255,.9);border-radius:13px;padding:6px 8px;border:1.5px solid rgba(255,182,210,.4);box-shadow:0 3px 10px rgba(233,100,140,.12);text-align:center;transition:background .3s,border-color .3s;}
+.hud-lbl{font-size:clamp(.52rem,1.9vw,.62rem);letter-spacing:1.5px;text-transform:uppercase;color:var(--light);margin-bottom:1px;}
+.hud-val{font-family:var(--serif);font-size:clamp(1.05rem,4vw,1.28rem);font-weight:700;color:var(--deep);}
+
+/* hearts display */
+.hearts-val{font-size:clamp(1.1rem,4vw,1.35rem);letter-spacing:2px;}
+.heart{display:inline-block;transition:all .3s;}
+.heart.lost{opacity:.2;transform:scale(.8);}
+.heart.shake{animation:hShake .4s ease;}
+@keyframes hShake{0%,100%{transform:scale(1)}20%{transform:scale(1.4) rotate(-10deg)}50%{transform:scale(.7) rotate(10deg)}80%{transform:scale(1.1)}}
+
+#timerBox.warn{background:rgba(255,80,80,.1);border-color:rgba(255,80,80,.48);}
+#timerBox.warn .hud-val{color:#d32f2f;animation:shake .28s ease-in-out infinite;}
+@keyframes shake{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
+
+.level-row{width:100%;max-width:400px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;z-index:15;}
+.level-badge{background:linear-gradient(135deg,#f48fb1,#e8629a);color:#fff;border-radius:50px;padding:4px 14px;font-size:clamp(.68rem,2.5vw,.76rem);font-weight:600;box-shadow:0 3px 10px rgba(232,98,154,.3);}
+.combo-badge{background:linear-gradient(135deg,#ffd700,#ff9800);color:#5a3000;border-radius:50px;padding:4px 14px;font-size:clamp(.68rem,2.5vw,.76rem);font-weight:700;opacity:0;transform:scale(.8);transition:all .25s;box-shadow:0 3px 10px rgba(255,152,0,.35);}
+.combo-badge.show{opacity:1;transform:scale(1);}
+
+.prog-wrap{width:100%;max-width:400px;height:7px;background:rgba(255,182,210,.28);border-radius:50px;overflow:hidden;margin-bottom:7px;z-index:15;}
+.prog-bar{height:100%;border-radius:50px;background:linear-gradient(90deg,#f48fb1,#e8629a);transition:width .5s linear,background .3s;width:100%;}
+.prog-bar.warn{background:linear-gradient(90deg,#ff6b6b,#d32f2f);}
+
+.arena{position:relative;width:100%;max-width:400px;flex:1;min-height:clamp(290px,52dvh,440px);border-radius:22px;border:1.5px solid rgba(244,143,177,.28);overflow:hidden;z-index:15;background:rgba(255,255,255,.28);transition:background .8s;}
+
+/* FLOWERS */
+.flower{position:absolute;cursor:pointer;user-select:none;line-height:1;animation:floatF ease-in-out infinite;z-index:3;transition:transform .08s;}
+.flower:active{transform:scale(1.28) !important;}
+@keyframes floatF{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-13px) rotate(9deg)}}
+.flower.golden{animation:floatF ease-in-out infinite,glow 1s ease-in-out infinite alternate !important;}
+@keyframes glow{0%{filter:drop-shadow(0 0 5px rgba(255,200,0,.7))}100%{filter:drop-shadow(0 0 14px rgba(255,220,0,1))}}
+.flower.bomb{animation:floatF ease-in-out infinite,bpulse .8s ease-in-out infinite alternate !important;}
+@keyframes bpulse{0%{filter:drop-shadow(0 0 3px rgba(200,50,50,.4))}100%{filter:drop-shadow(0 0 11px rgba(255,80,80,.9))}}
+.flower.pop{animation:popF .32s ease forwards !important;pointer-events:none;}
+@keyframes popF{0%{transform:scale(1);opacity:1}45%{transform:scale(1.8)}100%{transform:scale(0);opacity:0}}
+.flower.bpop{animation:bexp .38s ease forwards !important;pointer-events:none;}
+@keyframes bexp{0%{transform:scale(1);opacity:1}35%{transform:scale(2.2)}100%{transform:scale(0);opacity:0}}
+
+.ftxt{position:absolute;pointer-events:none;z-index:20;font-family:var(--serif);font-weight:700;animation:ftxtUp .75s ease forwards;white-space:nowrap;}
+@keyframes ftxtUp{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-52px) scale(.7);opacity:0}}
+.burst{position:absolute;pointer-events:none;z-index:19;border-radius:50%;animation:burstOut .5s ease forwards;}
+@keyframes burstOut{0%{transform:translate(0,0) scale(1);opacity:.9}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.flash{position:fixed;inset:0;z-index:25;pointer-events:none;animation:flashA .32s ease forwards;}
+@keyframes flashA{0%{opacity:.55}100%{opacity:0}}
+
+/* END */
+.medal-row{display:flex;justify-content:center;gap:10px;margin-bottom:10px;}
+.medal{font-size:clamp(1.8rem,6vw,2.1rem);opacity:.2;transition:all .4s;}
+.medal.earned{opacity:1;animation:mpop .5s cubic-bezier(.16,1,.3,1) both;}
+@keyframes mpop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1) rotate(0)}}
+.score-big{font-family:var(--serif);font-size:clamp(2.8rem,10vw,3.5rem);font-weight:700;background:linear-gradient(135deg,#b5104a,#e91e8c,#f06292);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:3px;}
+.score-lbl{font-size:clamp(.62rem,2.2vw,.7rem);letter-spacing:2px;text-transform:uppercase;color:var(--light);margin-bottom:5px;}
+.new-rec{display:none;background:linear-gradient(135deg,#ffd700,#ffb300);color:#5a3000;border-radius:50px;padding:5px 18px;font-weight:700;font-size:clamp(.75rem,2.8vw,.85rem);margin-bottom:12px;}
+.new-rec.show{display:inline-block;animation:mpop .5s both;}
+.stat-row{display:flex;justify-content:center;gap:12px;margin-bottom:12px;}
+.stat-item{text-align:center;font-size:clamp(.75rem,2.8vw,.84rem);color:var(--mid);}
+.stat-num{font-family:var(--serif);font-size:clamp(1rem,3.8vw,1.2rem);font-weight:700;color:var(--deep);display:block;}
+.mode-tag{display:inline-block;background:rgba(244,143,177,.2);border:1px solid rgba(244,143,177,.4);border-radius:50px;padding:4px 14px;font-size:clamp(.7rem,2.5vw,.78rem);color:var(--mid);margin-bottom:10px;}
+
+.conf{position:fixed;z-index:50;pointer-events:none;animation:confF linear forwards;}
+@keyframes confF{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(112dvh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div class="screen on" id="sStart">
+  <div class="card">
+    <span class="big-emoji">🌸</span>
+    <div class="title">Гүл Жинау</div>
+    <div class="sub">Режимді таңдап, ойынды бастаңыз!</div>
+
+    <div class="mode-row">
+      <div class="mode-btn selected" id="modeTimer" onclick="selectMode('timer')">
+        <span class="mode-icon">⏱</span>
+        <div class="mode-name">Жылдам</div>
+        <div class="mode-desc">30 секунд<br>мүмкіндігінше<br>көп жина!</div>
+      </div>
+      <div class="mode-btn" id="modeHearts" onclick="selectMode('hearts')">
+        <span class="mode-icon">❤️</span>
+        <div class="mode-name">Шексіз</div>
+        <div class="mode-desc">3 жүрек<br>бомба тисе<br>жүрек кетеді</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="leg">🌸🌷🌹🌺🌼💐 → +1</div>
+      <div class="leg">⭐ Алтын → +5</div>
+      <div class="leg">💣 Бомба → −10 / ❤️</div>
+      <div class="leg">✨ x3 қатар → x2</div>
+    </div>
+    <div class="rec-badge">🏆 Рекорд: <span class="rec-num" id="recShow">0</span></div>
+    <button class="btn" id="startBtn">🌸 Ойынды бастау!</button>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="sGame">
+  <div class="hud timer-mode" id="hudRow">
+    <div class="hud-box" id="timerBox">
+      <div class="hud-lbl" id="leftLbl">⏱ Уақыт</div>
+      <div class="hud-val" id="leftVal">30</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-lbl">🌸 Ұпай</div>
+      <div class="hud-val" id="scoreVal">0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-lbl">🏆 Рекорд</div>
+      <div class="hud-val" id="recVal">0</div>
+    </div>
+  </div>
+  <div class="level-row">
+    <div class="level-badge" id="lvlBadge">🌱 1-деңгей</div>
+    <div class="combo-badge" id="comboBadge">✨ COMBO x2!</div>
+  </div>
+  <div class="prog-wrap" id="progWrap"><div class="prog-bar" id="progBar"></div></div>
+  <div class="arena" id="arena"></div>
+</div>
+
+<!-- END -->
+<div class="screen" id="sEnd">
+  <div class="card">
+    <span class="big-emoji" id="endEmoji">🌸</span>
+    <div class="mode-tag" id="endModeTag"></div>
+    <div class="title" id="endMsg"></div>
+    <div class="sub" id="endSub"></div>
+    <div class="medal-row">
+      <div class="medal" id="mG">🥇</div>
+      <div class="medal" id="mS">🥈</div>
+      <div class="medal" id="mB">🥉</div>
+    </div>
+    <div class="score-lbl">ЖИНАЛҒАН ҰПАЙ</div>
+    <div class="score-big" id="scoreBig">0</div>
+    <div class="new-rec" id="newRec">🏆 Жаңа рекорд!</div>
+    <div class="stat-row">
+      <div class="stat-item"><span class="stat-num" id="stF">0</span>гүл</div>
+      <div class="stat-item"><span class="stat-num" id="stB">0</span>бомба</div>
+      <div class="stat-item"><span class="stat-num" id="stG">0</span>алтын</div>
+      <div class="stat-item"><span class="stat-num" id="stC">0</span>combo</div>
+    </div>
+    <button class="btn" id="retryBtn">🔄 Қайта ойнау</button>
+    <button class="btn2" id="homeBtn">← Бас бет</button>
+  </div>
+</div>
+
+<script>
+/* ── names ── */
+const GIRL_NAMES=['Лэйла','Назерке','Алина','Асемай','Айсара','Саяжан','Арайлым'];
+function spawnName(){
+  const el=document.createElement('div');
+  el.className='fname';
+  el.textContent=GIRL_NAMES[Math.floor(Math.random()*GIRL_NAMES.length)];
+  const dur=10+Math.random()*14;
+  el.style.cssText=`font-size:${16+Math.random()*18}px;top:${5+Math.random()*90}dvh;animation-duration:${dur}s;`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+.5)*1000);
+}
+setInterval(spawnName,2200);
+for(let i=0;i<4;i++) setTimeout(spawnName,i*800);
+
+/* ── petals ── */
+['🌸','🌺','🌷','🌹','✿','❀'].forEach(ic=>{
+  for(let j=0;j<3;j++){
+    const el=document.createElement('div');
+    el.className='fp';
+    el.textContent=ic;
+    el.style.cssText=`left:${Math.random()*100}vw;font-size:${.55+Math.random()*.8}rem;animation-duration:${9+Math.random()*11}s;animation-delay:${Math.random()*13}s;`;
+    document.body.appendChild(el);
+  }
+});
+
+/* ── audio ── */
+let AC=null;
+function getAC(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC;}
+function beep(f,d,t,v){try{const ac=getAC(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type=t||'sine';g.gain.setValueAtTime(v||.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d);}catch(e){}}
+function sndCollect(){beep(880,.1,'sine',.14);setTimeout(()=>beep(1100,.08,'sine',.11),70);}
+function sndGolden(){[1320,1760,2200].forEach((f,i)=>setTimeout(()=>beep(f,.14,'sine',.18),i*90));}
+function sndBomb(){beep(200,.3,'sawtooth',.22);setTimeout(()=>beep(110,.25,'square',.18),90);}
+function sndCombo(){[660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,.1,'sine',.16),i*85));}
+function sndLevel(){[440,550,660,880].forEach((f,i)=>setTimeout(()=>beep(f,.13,'sine',.18),i*75));}
+function sndHeart(){beep(180,.4,'sawtooth',.28);setTimeout(()=>beep(120,.35,'square',.22),120);}
+
+/* ── data ── */
+const FLOWERS=['🌸','🌷','🌹','🌺','🌼','💐'];
+const BCOLS=['#f48fb1','#e8629a','#f9c0d0','#ff80ab','#fce4ec','#c2185b'];
+const GCOLS=['#ffd700','#ffb300','#ffe082','#ff9800'];
+const RBCOLS=['#ff5252','#d32f2f','#ff8a80','#ff1744'];
+const LEVELS=[
+  {name:'🌱 1-деңгей',minScore:0, ms:1200,max:7, bomb:.08,gold:.04,bg:'linear-gradient(160deg,#fde8f0,#f9d0e0,#f2b8cc)'},
+  {name:'🌿 2-деңгей',minScore:15,ms:1000,max:8, bomb:.12,gold:.06,bg:'linear-gradient(160deg,#fce4ec,#f8bbd0,#f48fb1)'},
+  {name:'🌸 3-деңгей',minScore:30,ms:850, max:9, bomb:.15,gold:.08,bg:'linear-gradient(160deg,#f3e5f5,#e1bee7,#ce93d8)'},
+  {name:'🌺 4-деңгей',minScore:50,ms:700, max:10,bomb:.18,gold:.1, bg:'linear-gradient(160deg,#fce4ec,#f48fb1,#e91e8c)'},
+  {name:'🔥 5-деңгей',minScore:75,ms:520, max:12,bomb:.20,gold:.12,bg:'linear-gradient(160deg,#fff9c4,#ffee58,#ffc107)'},
+];
+
+/* ── state ── */
+let mode='timer'; // 'timer' | 'hearts'
+let score=0,timeLeft=30,hearts=3;
+let record={timer:0,hearts:0};
+let tInterval=null,sInterval=null,comboTimer=null;
+let combo=0,lvl=0;
+let stF=0,stB=0,stG=0,stC=0;
+let activeIds=new Set();
+let idC=0;
+let gameRunning=false;
+
+/* ── mode select ── */
+function selectMode(m){
+  mode=m;
+  document.getElementById('modeTimer').classList.toggle('selected',m==='timer');
+  document.getElementById('modeHearts').classList.toggle('selected',m==='hearts');
+}
+
+/* ── screens ── */
+function goScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+
+/* ── buttons ── */
+document.getElementById('startBtn').addEventListener('click',startGame);
+document.getElementById('retryBtn').addEventListener('click',startGame);
+document.getElementById('homeBtn').addEventListener('click',()=>{clearAll();document.getElementById('recShow').textContent=Math.max(record.timer,record.hearts);goScreen('sStart');});
+
+/* ── start ── */
+function startGame(){
+  clearAll();
+  score=0;combo=0;lvl=0;hearts=3;
+  stF=0;stB=0;stG=0;stC=0;
+  activeIds=new Set();idC=0;gameRunning=true;
+
+  document.getElementById('scoreVal').textContent='0';
+  document.getElementById('recVal').textContent=record[mode];
+  document.getElementById('comboBadge').classList.remove('show');
+  document.getElementById('lvlBadge').textContent=LEVELS[0].name;
+  document.getElementById('arena').innerHTML='';
+  document.body.style.background=LEVELS[0].bg;
+
+  /* setup HUD per mode */
+  if(mode==='timer'){
+    timeLeft=30;
+    document.getElementById('timerBox').classList.remove('warn');
+    document.getElementById('leftLbl').textContent='⏱ Уақыт';
+    document.getElementById('leftVal').textContent='30';
+    document.getElementById('progWrap').style.display='block';
+    document.getElementById('progBar').style.width='100%';
+    document.getElementById('progBar').classList.remove('warn');
+    tInterval=setInterval(timerTick,1000);
+  } else {
+    // hearts mode
+    document.getElementById('timerBox').classList.remove('warn');
+    document.getElementById('leftLbl').textContent='❤️ Жүрек';
+    renderHearts(3);
+    document.getElementById('progWrap').style.display='none';
+  }
+
+  goScreen('sGame');
+  for(let i=0;i<6;i++) setTimeout(()=>spawnFlower(),i*180);
+  startLoop();
+}
+
+function timerTick(){
+  timeLeft--;
+  document.getElementById('leftVal').textContent=timeLeft;
+  document.getElementById('progBar').style.width=(timeLeft/30*100)+'%';
+  if(timeLeft<=8){document.getElementById('timerBox').classList.add('warn');document.getElementById('progBar').classList.add('warn');}
+  checkLevel();
+  if(timeLeft<=0){clearAll();endGame();}
+}
+
+function renderHearts(n){
+  let s='';
+  for(let i=0;i<3;i++) s+=`<span class="heart${i>=n?' lost':''}" id="h${i}">❤️</span>`;
+  document.getElementById('leftVal').innerHTML=s;
+}
+
+function loseHeart(){
+  hearts--;
+  sndHeart();
+  // shake the lost heart
+  const hEl=document.getElementById('h'+hearts);
+  if(hEl){hEl.classList.add('shake');setTimeout(()=>hEl.classList.remove('shake'),400);}
+  renderHearts(hearts);
+  flash('rgba(255,30,30,.38)');
+  if(hearts<=0){clearAll();endGame();}
+}
+
+function startLoop(){
+  clearInterval(sInterval);
+  sInterval=setInterval(()=>{if(activeIds.size<LEVELS[lvl].max)spawnFlower();},LEVELS[lvl].ms);
+}
+
+function clearAll(){
+  gameRunning=false;
+  clearInterval(tInterval);
+  clearInterval(sInterval);
+  clearTimeout(comboTimer);
+}
+
+function checkLevel(){
+  let nl=0;
+  for(let i=LEVELS.length-1;i>=0;i--){if(score>=LEVELS[i].minScore){nl=i;break;}}
+  if(nl!==lvl){
+    lvl=nl;
+    document.getElementById('lvlBadge').textContent=LEVELS[nl].name;
+    document.body.style.background=LEVELS[nl].bg;
+    sndLevel();startLoop();
+    flash('rgba(255,182,210,.45)');
+  }
+}
+
+/* ── spawn ── */
+function spawnFlower(){
+  if(!gameRunning) return;
+  const arena=document.getElementById('arena');
+  if(!arena) return;
+  const aw=arena.offsetWidth||340,ah=arena.offsetHeight||300;
+  const lv=LEVELS[lvl];
+  const sz=clamp(36,Math.min(aw,ah)*.12,54);
+  const x=sz*.3+Math.random()*(aw-sz*1.6);
+  const y=sz*.3+Math.random()*(ah-sz*1.6);
+
+  const r=Math.random();
+  let icon,type;
+  if(r<lv.gold){icon='⭐';type='golden';}
+  else if(r<lv.gold+lv.bomb){icon='💣';type='bomb';}
+  else{icon=FLOWERS[Math.floor(Math.random()*FLOWERS.length)];type='normal';}
+
+  if(type==='bomb'&&arena.querySelectorAll('.bomb').length>=(mode==='timer'?3:2)) return;
+
+  const id='f'+(idC++);
+  const el=document.createElement('div');
+  el.className='flower'+(type==='golden'?' golden':type==='bomb'?' bomb':'');
+  el.textContent=icon;
+  el.dataset.id=id;
+  el.dataset.type=type;
+  el.style.left=x+'px';el.style.top=y+'px';el.style.fontSize=sz+'px';
+  el.style.animationDuration=(2.2+Math.random()*2.4)+'s';
+  el.style.animationDelay=(Math.random()*1.2)+'s';
+
+  function tap(e){e.preventDefault();e.stopPropagation();collectFlower(el,x+sz/2,y+sz/2);}
+  el.addEventListener('click',tap);
+  el.addEventListener('touchstart',tap,{passive:false});
+
+  arena.appendChild(el);
+  activeIds.add(id);
+
+  const expMs=type==='bomb'?4000:type==='golden'?3000:6000;
+  setTimeout(()=>{
+    if(el.parentElement&&!el.classList.contains('pop')&&!el.classList.contains('bpop')){
+      activeIds.delete(id);
+      el.style.transition='opacity .4s';el.style.opacity='0';
+      setTimeout(()=>{el.remove();if(gameRunning)spawnFlower();},420);
+    }
+  },expMs);
+}
+
+/* ── collect ── */
+function collectFlower(el,cx,cy){
+  if(!gameRunning||!el.parentElement) return;
+  if(el.classList.contains('pop')||el.classList.contains('bpop')) return;
+  const type=el.dataset.type;
+  activeIds.delete(el.dataset.id);
+
+  if(type==='bomb'){
+    el.classList.add('bpop');
+    stB++;combo=0;
+    document.getElementById('comboBadge').classList.remove('show');
+    sndBomb();
+    floatTxt(el.parentElement,cx,cy,mode==='hearts'?'💔 Жүрек!':'−10 💥',mode==='hearts'?'#e91e8c':'#d32f2f','1.12rem');
+    burst(el.parentElement,cx,cy,RBCOLS,10);
+
+    if(mode==='timer'){
+      score=Math.max(0,score-10);
+      document.getElementById('scoreVal').textContent=score;
+      flash('rgba(255,80,80,.28)');
+    } else {
+      loseHeart();
+    }
+
+    setTimeout(()=>{el.remove();if(gameRunning)spawnFlower();},400);
+    return;
+  }
+
+  el.classList.add('pop');
+  combo++;
+  clearTimeout(comboTimer);
+  comboTimer=setTimeout(()=>{combo=0;document.getElementById('comboBadge').classList.remove('show');},1300);
+
+  const pts=type==='golden'?5:1;
+  const mult=combo>=3?2:1;
+  if(combo>=3){stC++;sndCombo();document.getElementById('comboBadge').textContent=`✨ COMBO x${mult}!`;document.getElementById('comboBadge').classList.add('show');}
+
+  const gained=pts*mult;
+  score+=gained;
+  document.getElementById('scoreVal').textContent=score;
+  type==='golden'?stG++&&sndGolden():stF++&&sndCollect();
+
+  floatTxt(el.parentElement,cx,cy,gained>1?`+${gained} ✨`:'+1 🌸',type==='golden'?'#b8860b':combo>=3?'#c2185b':'#6a2040',gained>1?'1.28rem':'1.08rem');
+  burst(el.parentElement,cx,cy,type==='golden'?GCOLS:BCOLS,8);
+  checkLevel();
+
+  setTimeout(()=>{el.remove();if(gameRunning)spawnFlower();},340);
+}
+
+/* ── helpers ── */
+function floatTxt(parent,x,y,txt,color,size){
+  const d=document.createElement('div');d.className='ftxt';d.textContent=txt;
+  d.style.cssText=`left:${x}px;top:${y-8}px;color:${color};font-size:${size};`;
+  parent.appendChild(d);setTimeout(()=>d.remove(),800);
+}
+function burst(parent,cx,cy,cols,n){
+  for(let i=0;i<n;i++){
+    const b=document.createElement('div');b.className='burst';
+    const a=(i/n)*2*Math.PI,d=28+Math.random()*26;
+    b.style.cssText=`left:${cx}px;top:${cy}px;width:${5+Math.random()*7}px;height:${5+Math.random()*7}px;background:${cols[Math.floor(Math.random()*cols.length)]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;`;
+    parent.appendChild(b);setTimeout(()=>b.remove(),520);
+  }
+}
+function flash(color){
+  const f=document.createElement('div');f.className='flash';f.style.background=color;
+  document.body.appendChild(f);setTimeout(()=>f.remove(),350);
+}
+function clamp(a,b,c){return Math.max(a,Math.min(c,b));}
+
+/* ── end ── */
+function endGame(){
+  const isRec=score>record[mode];
+  if(isRec) record[mode]=score;
+  const recMax=Math.max(record.timer,record.hearts);
+  document.getElementById('recShow').textContent=recMax;
+  document.getElementById('scoreBig').textContent=score;
+  document.getElementById('newRec').classList.toggle('show',isRec);
+  document.getElementById('stF').textContent=stF;
+  document.getElementById('stB').textContent=stB;
+  document.getElementById('stG').textContent=stG;
+  document.getElementById('stC').textContent=stC;
+  document.getElementById('endModeTag').textContent=mode==='timer'?'⏱ Жылдам режим':'❤️ Шексіз режим';
+
+  document.getElementById('mG').classList.toggle('earned',score>=50);
+  document.getElementById('mS').classList.toggle('earned',score>=30&&score<50);
+  document.getElementById('mB').classList.toggle('earned',score>=15&&score<30);
+
+  let emoji,msg,sub;
+  if(score>=75){emoji='🏆';msg='Легенда!';sub='Сен шынымен ЧЕМПИОНСЫҢ! 🌟';}
+  else if(score>=50){emoji='🥇';msg='Жарайсың!';sub='Алтын медаль! Керемет нәтиже! 🌸';}
+  else if(score>=30){emoji='🥈';msg='Өте жақсы!';sub='Күміс деңгей! Тағы бір рет! 💕';}
+  else if(score>=15){emoji='🥉';msg='Жаман емес!';sub='Қола медаль! Жақсарта аласың! 🌺';}
+  else if(score>=5){emoji='🌸';msg='Жалғастыр!';sub='Бомбалардан аулақ жүр! 💐';}
+  else{emoji='😊';msg='Қайта ойна!';sub='Гүлдерді тезірек жина! 🌻';}
+
+  document.getElementById('endEmoji').textContent=emoji;
+  document.getElementById('endMsg').textContent=msg;
+  document.getElementById('endSub').textContent=sub;
+  goScreen('sEnd');
+  if(score>=15||isRec) confetti();
+}
+
+function confetti(){
+  const cols=['#f48fb1','#e8629a','#f9c0d0','#ff80ab','#fce4ec','#c2185b','#ffb3c6','#ffd700','#ff9800'];
+  for(let i=0;i<90;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');c.className='conf';
+      c.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${cols[Math.floor(Math.random()*cols.length)]};width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;border-radius:${Math.random()>.4?'50%':'3px'};animation-duration:${2+Math.random()*3}s;`;
+      document.body.appendChild(c);setTimeout(()=>c.remove(),5500);
+    },i*22);
+  }
+}
+</script>
+</body>
+</html>
